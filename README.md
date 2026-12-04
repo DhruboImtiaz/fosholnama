@@ -6,6 +6,8 @@ Frontend-only prototype of an AI-powered agricultural quality assessment and tra
 
 This repository contains a static, interactive product demonstration. All assessments, prices, analytics, and hardware connections are **simulated demo data**. There is no backend, database, live AI, payments, or device communication.
 
+**Live frontend demo:** [https://fosholnama.netlify.app](https://fosholnama.netlify.app)
+
 ## Aethermind 2026 — Round 1 scope
 
 **Preliminary submission: frontend prototype only.** The project uses static Next.js exports, local TypeScript demonstration fixtures, scripted UI animations, and browser-only preferences (language, theme and related display settings). Browser preferences are not an application database. No functional backend, database/schema, application API integration, authentication, payment processing, AI/ML inference, computer vision implementation, or hardware communication is included.
@@ -51,7 +53,7 @@ npx serve out
 
 ### Deploy on Netlify
 
-This repo is already configured for Netlify static hosting via `netlify.toml`:
+The frontend prototype is deployed at [fosholnama.netlify.app](https://fosholnama.netlify.app). This repo is configured for Netlify static hosting via `netlify.toml`:
 
 - **Build command:** `npm run build`
 - **Publish directory:** `out`
@@ -65,6 +67,8 @@ npx netlify deploy --prod --dir=out
 ```
 
 ## Demo journey (for judges)
+
+Open the [deployed demo](https://fosholnama.netlify.app/) or start directly with the [dashboard](https://fosholnama.netlify.app/dashboard) or [grain assessment](https://fosholnama.netlify.app/assess).
 
 1. `/` — Landing page and product story  
 2. `/onboarding` or `/dashboard` — Enter the workspace  
@@ -136,6 +140,7 @@ public/
 
 | Setting | Value |
 |---------|-------|
+| Live frontend | [fosholnama.netlify.app](https://fosholnama.netlify.app) |
 | Build command | `npm run build` |
 | Publish directory | `out` |
 | Node version | `22` |
