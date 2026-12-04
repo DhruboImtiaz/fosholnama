@@ -173,18 +173,22 @@ These packages, fonts and services are subject to their respective licenses and 
 
 ### Visual assets and data provenance
 
-| Asset | Provenance / license status |
-|-------|-----------------------------|
-| `public/samples/rice-premium.jpg` | Source, usage rights and whether AI-generated not yet verified |
-| `public/samples/rice-mixed.jpg` | Source, usage rights and whether AI-generated not yet verified |
-| `public/samples/rice-broken.jpg` | Source, usage rights and whether AI-generated not yet verified |
-| `public/maps/bangladesh-adm.png` | Original map source and usage rights not yet verified |
-| `public/logos/mark.svg` | Project branding asset; provenance not independently verified |
-| `scripts/generate-samples.mjs` | Repository utility for drawing illustrative grain SVGs with JavaScript; not an AI/ML model |
+The following inventory is based on the development asset audit. The Wikimedia source pages confirm the listed authors and licenses. No dedicated AI image-generation tools were used to create the current visual assets, according to the development audit; SVG markup and interface visuals were authored programmatically, with AI-assisted coding disclosed above.
 
-Contributors should confirm the source and reuse rights of the included visual assets, document attribution where required, and clearly identify any fully AI-generated images or videos. Unknown provenance is not a claim of ownership, permission or AI generation.
+| Asset | Source / author | License and modifications |
+|-------|-----------------|---------------------------|
+| `public/samples/rice-premium.jpg` | [Unsplash source image](https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=1800&q=85); photographer and original photo page not established | [Unsplash License](https://unsplash.com/license); downloaded CDN image |
+| `public/samples/rice-mixed.jpg` | [Uncooked brown, red and black rice.jpg](https://commons.wikimedia.org/wiki/File:Uncooked_brown,_red_and_black_rice.jpg) by [Maor X](https://commons.wikimedia.org/wiki/User:Maor_X), Wikimedia Commons | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); resized to a maximum dimension of 1800 pixels |
+| `public/samples/rice-broken.jpg` | [Uncooked brown, red and black rice.jpg](https://commons.wikimedia.org/wiki/File:Uncooked_brown,_red_and_black_rice.jpg) by [Maor X](https://commons.wikimedia.org/wiki/User:Maor_X), Wikimedia Commons | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); cropped and resized to a maximum dimension of 1600 pixels; derivative distributed under the same license |
+| `public/maps/bangladesh-adm.png` | [Bangladesh adm location map.svg](https://commons.wikimedia.org/wiki/File:Bangladesh_adm_location_map.svg) by NordNordWest, Wikimedia Commons | [CC BY-SA 3.0 DE](https://creativecommons.org/licenses/by-sa/3.0/de/legalcode); downloaded PNG thumbnail of the original SVG; CSS tint overlays are applied in the UI |
+| `public/logos/mark.svg` | Project-authored SVG markup, also represented by the BrandMark component | No third-party image source; covered by the project license to the extent of contributor rights |
+| `src/app/favicon.ico` | Default Create Next App template asset | See [Next.js MIT License](https://github.com/vercel/next.js/blob/canary/license.md); specific asset copyright holder not independently established |
 
-Assessment records, market prices, procurement records, charts and grading outputs in `src/data/` are illustrative prototype fixtures, not field measurements, certified results or live market data.
+The hardware station diagram, grain annotation overlays and hero texture are programmatic SVG visuals authored within the frontend. UI icons are supplied by [Lucide](https://lucide.dev/license) under its ISC License, with applicable third-party notices retained. The optional `scripts/generate-samples.mjs` utility draws illustrative grain SVGs programmatically; its generated sample files were superseded by the current JPG photographs.
+
+The two Wikimedia rice derivatives retain CC BY-SA 4.0. The Wikimedia map retains CC BY-SA 3.0 DE; adaptations of the map remain subject to its share-alike conditions. None of these third-party images is relicensed under the project's MIT License. The Unsplash photographer's identity and original photo page remain unverified; attribution is appreciated but not required under the standard Unsplash License.
+
+The photographs are illustrative visual assets, not a validated dataset, and the mixed and broken sample images derive from the same original photograph. Their labels, grain annotations and quality results are simulated scenarios and do not represent actual measurements of the pictured grains. Assessment records, market prices, procurement records, charts and grading outputs in `src/data/` are illustrative prototype fixtures, not field measurements, certified results or live market data.
 
 ## License
 
