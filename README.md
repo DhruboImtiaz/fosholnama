@@ -2,19 +2,17 @@
 
 **Fair prices begin with fair measurement.** · **সঠিক মান, ন্যায্য দাম।**
 
-Frontend-only prototype of an AI-powered agricultural quality assessment and transparent procurement platform for Bangladesh. Built for **Aethermind 2026**.
+Frontend-only prototype of an AI-powered agricultural quality assessment and transparent procurement platform for Bangladesh.
 
 This repository contains a static, interactive product demonstration. All assessments, prices, analytics, and hardware connections are **simulated demo data**. There is no backend, database, live AI, payments, or device communication.
 
 **Live frontend demo:** [https://fosholnama.netlify.app](https://fosholnama.netlify.app)
 
-## Aethermind 2026 — Round 1 scope
+## Prototype scope
 
-**Preliminary submission: frontend prototype only.** The project uses static Next.js exports, local TypeScript demonstration fixtures, scripted UI animations, and browser-only preferences (language, theme and related display settings). Browser preferences are not an application database. No functional backend, database/schema, application API integration, authentication, payment processing, AI/ML inference, computer vision implementation, or hardware communication is included.
+**Frontend prototype only.** The project uses static Next.js exports, local TypeScript demonstration fixtures, scripted UI animations, and browser-only preferences (language, theme and related display settings). Browser preferences are not an application database. No functional backend, database/schema, application API integration, authentication, payment processing, AI/ML inference, computer vision implementation, or hardware communication is included.
 
 Grain outlines, classification labels and quality reports are predefined examples. The analysis animation is scripted and does not process images. Procurement actions are simulated in client-side React state. Market prices and proposed subscription prices are illustrative, not live quotations. The optional calibrated assessment station is a future commercial concept, not a dependency of this prototype.
-
-Functional backend, database, external application API and AI/ML work is reserved for the official product-building period beginning 11 December 2026 at 12:00 PM Bangladesh time (UTC+06:00).
 
 ## SDG alignment
 
@@ -66,7 +64,7 @@ Connect the GitHub repo in the Netlify UI (or use the Netlify CLI), accept the d
 npx netlify deploy --prod --dir=out
 ```
 
-## Demo journey (for judges)
+## Demo journey
 
 Open the [deployed demo](https://fosholnama.netlify.app/) or start directly with the [dashboard](https://fosholnama.netlify.app/dashboard) or [grain assessment](https://fosholnama.netlify.app/assess).
 
@@ -163,7 +161,7 @@ Configured in [`netlify.toml`](./netlify.toml).
 | Tool | Role |
 |------|------|
 | Cursor (AI coding assistant) | Frontend code generation, iteration, interface implementation and refactoring |
-| ChatGPT (OpenAI) | Product ideation, research assistance, technical planning, development prompts, repository compliance review and documentation assistance |
+| ChatGPT (OpenAI) | Product ideation, research assistance, technical planning, development prompts, repository review and documentation assistance |
 
 AI assistance in developing the prototype is distinct from AI functionality in the product: no trained model or inference service is executed by this frontend. The simulated grain outputs must not be treated as measured or certified results. Any additional AI tools used by contributors should be recorded here.
 
@@ -184,7 +182,7 @@ These packages, fonts and services are subject to their respective licenses and 
 | `public/logos/mark.svg` | Project branding asset; provenance not independently verified |
 | `scripts/generate-samples.mjs` | Repository utility for drawing illustrative grain SVGs with JavaScript; not an AI/ML model |
 
-**Outstanding before submission:** Contributors must confirm the source and reuse rights of the included visual assets, document attribution where required, and clearly label/watermark any fully AI-generated images or videos as required by the competition. Unknown provenance is not a claim of ownership, permission or AI generation.
+Contributors should confirm the source and reuse rights of the included visual assets, document attribution where required, and clearly identify any fully AI-generated images or videos. Unknown provenance is not a claim of ownership, permission or AI generation.
 
 Assessment records, market prices, procurement records, charts and grading outputs in `src/data/` are illustrative prototype fixtures, not field measurements, certified results or live market data.
 
@@ -192,4 +190,4 @@ Assessment records, market prices, procurement records, charts and grading outpu
 
 The original project source code and documentation are licensed under the [MIT License](./LICENSE). Third-party software, fonts and visual assets remain subject to their own applicable licenses; the MIT license does not confer rights over third-party materials or assets with unverified provenance.
 
-Prototype prepared for Aethermind 2026. Product concept and interface design for demonstration purposes only.
+Product concept and interface design for demonstration purposes only.
