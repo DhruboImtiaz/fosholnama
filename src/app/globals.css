@@ -1,26 +1,159 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --forest: #174b3b;
+  --forest-deep: #10362b;
+  --accent: #34785a;
+  --accent-light: #e7f0e9;
+  --bg: #f7f8f5;
+  --surface: #ffffff;
+  --text: #17231e;
+  --text-secondary: #66736d;
+  --border: #e2e7e2;
+  --gold: #c5a56a;
+  --success: #25845d;
+  --warning: #b98532;
+  --error: #c65353;
+  --sidebar: #10362b;
+  --sidebar-text: #d7e5de;
+  --sidebar-muted: #8fad9f;
+  --ring: #34785a;
+  --shadow: 0 1px 2px rgb(23 35 30 / 0.04), 0 8px 24px rgb(23 35 30 / 0.04);
+}
+
+.dark {
+  --forest: #6faf93;
+  --forest-deep: #0b1f19;
+  --accent: #4f9a78;
+  --accent-light: #1a2f27;
+  --bg: #0d1512;
+  --surface: #14201b;
+  --text: #e8efeb;
+  --text-secondary: #9aaba3;
+  --border: #24352e;
+  --gold: #d4b67a;
+  --success: #3da87a;
+  --warning: #d4a04a;
+  --error: #e07070;
+  --sidebar: #0a1612;
+  --sidebar-text: #d7e5de;
+  --sidebar-muted: #7a9588;
+  --ring: #4f9a78;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.25);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-forest: var(--forest);
+  --color-forest-deep: var(--forest-deep);
+  --color-accent: var(--accent);
+  --color-accent-light: var(--accent-light);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-text-secondary: var(--text-secondary);
+  --color-border: var(--border);
+  --color-gold: var(--gold);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-text: var(--sidebar-text);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-ring: var(--ring);
   --font-sans: var(--font-geist-sans);
+  --font-display: var(--font-outfit);
+  --font-bengali: var(--font-noto-bengali);
   --font-mono: var(--font-geist-mono);
+  --shadow-soft: var(--shadow);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg text-text font-sans antialiased;
+    font-feature-settings: "tnum" 1, "ss01" 1;
+  }
+
+  .font-display {
+    font-family: var(--font-outfit), var(--font-geist-sans), sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  .font-bn {
+    font-family: var(--font-noto-bengali), var(--font-geist-sans), sans-serif;
+    line-height: 1.65;
+  }
+
+  html.lang-bn body {
+    font-family: var(--font-noto-bengali), var(--font-geist-sans), sans-serif;
+    line-height: 1.65;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--accent) 28%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  a,
+  button,
+  [role="button"],
+  input,
+  select,
+  textarea {
+    transition-property: color, background-color, border-color, box-shadow,
+      opacity, transform, filter;
+    transition-duration: 180ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .surface-card {
+    @apply bg-surface border border-border rounded-xl;
+    box-shadow: var(--shadow);
+  }
+
+  .grain-grid {
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  /* Soft forest tint for the curated Bangladesh location map */
+  .map-theme-tint {
+    filter: saturate(0.92) contrast(1.04) brightness(1.02);
+  }
 }

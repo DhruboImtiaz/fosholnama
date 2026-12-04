@@ -1,36 +1,144 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ফসলনামা (Fosholnama)
 
-## Getting Started
+**Fair prices begin with fair measurement.** · **সঠিক মান, ন্যায্য দাম।**
 
-First, run the development server:
+Frontend-only prototype of an AI-powered agricultural quality assessment and transparent procurement platform for Bangladesh. Built for **Aethermind 2026**.
+
+This repository contains a static, interactive product demonstration. All assessments, prices, analytics, and hardware connections are **simulated demo data**. There is no backend, database, live AI, payments, or device communication.
+
+## Stack
+
+- Next.js 16 (App Router) with `output: "export"` for static hosting
+- TypeScript (strict)
+- Tailwind CSS v4
+- Motion (Framer Motion)
+- Lucide React
+- Recharts
+- Radix UI primitives + custom design system
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Production static build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+```
 
-## Learn More
+Static assets are emitted to the `out/` directory and can be served from any static host.
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npx serve out
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Deploy on Netlify
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+This repo is already configured for Netlify static hosting via `netlify.toml`:
 
-## Deploy on Vercel
+- **Build command:** `npm run build`
+- **Publish directory:** `out`
+- **Node:** 22
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Connect the GitHub repo in the Netlify UI (or use the Netlify CLI), accept the detected settings, and deploy. No environment variables are required for the demo.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+# Optional local preview with Netlify CLI
+npx netlify deploy --prod --dir=out
+```
+
+## Demo journey (for judges)
+
+1. `/` — Landing page and product story  
+2. `/onboarding` or `/dashboard` — Enter the workspace  
+3. `/assess` — Start a milled-rice demo assessment  
+4. Choose a predefined sample → image checks → `/assess/analyzing`  
+5. `/assess/results` — Quality report, annotations, indicative pricing  
+6. `/compare` — Compare higher- vs lower-quality lots  
+7. `/market` — Simulated market intelligence  
+8. `/procurement` — Enterprise procurement workspace  
+9. `/hardware` — Optional future assessment station concept  
+10. `/pricing` — Proposed freemium / subscription hypotheses  
+
+## Routes
+
+| Route | Description |
+|-------|-------------|
+| `/` | Public marketing site |
+| `/onboarding` | Multi-step language / role / commodity / location setup |
+| `/dashboard` | Intelligence overview, KPIs, charts, recent assessments |
+| `/assess` | Grain assessment wizard |
+| `/assess/analyzing` | Simulated computer-vision sequence |
+| `/assess/results` | Detailed quality report |
+| `/compare` | Sample comparison workspace |
+| `/market` | Market intelligence |
+| `/history` | Assessment archive |
+| `/procurement` | Procurement management |
+| `/analytics` | Advanced analytics |
+| `/hardware` | Future hardware concept |
+| `/pricing` | Proposed subscription plans |
+| `/settings` | Preferences, theme, EN/BN language |
+| `/about` | Methodology and prototype disclaimer |
+
+## Mock data
+
+Centralized under `src/data/`:
+
+- `mock-assessments.ts` — 15 consistent assessment records  
+- `mock-samples.ts` — Three rice scenarios with annotations  
+- `mock-market.ts` — Regional prices and trends  
+- `mock-procurement.ts` / `mock-suppliers.ts`  
+- `mock-analytics.ts` / `mock-pricing.ts` / `mock-hardware.ts`  
+- `translations.ts` — English / Bengali UI strings  
+
+Values are shared across dashboard, history, results, and comparison so the same assessment ID always shows the same metrics.
+
+## Important limitations
+
+- Smartphone photography **cannot** determine moisture, chemical contamination, internal defects, or lab-grade purity.
+- Grades and prices are **illustrative**, not official certification or guaranteed market prices.
+- Optional hardware is a **future product concept** and is not required for the core software demo.
+- Uploading a personal image does not trigger real analysis in prototype mode.
+
+## Project structure
+
+```
+src/
+  app/                 # App Router pages (static)
+  components/          # UI, layout, domain views
+  context/             # Client preferences & demo state
+  data/                # Typed mock datasets + i18n
+  hooks/ lib/ types/   # Shared utilities and types
+public/
+  samples/             # Demonstration grain photos
+  maps/                # Curated Bangladesh location map
+  logos/               # Brand mark
+```
+
+## Netlify
+
+| Setting | Value |
+|---------|-------|
+| Build command | `npm run build` |
+| Publish directory | `out` |
+| Node version | `22` |
+
+Configured in [`netlify.toml`](./netlify.toml).
+
+## Scripts
+
+| Command | Purpose |
+|---------|---------|
+| `npm run dev` | Local development server |
+| `npm run build` | Static production export |
+| `npm run lint` | ESLint |
+| `npm start` | Serve a prior Next build (optional; prefer `out/` for static) |
+
+## License / attribution
+
+Prototype prepared for Aethermind 2026. Product concept and interface design for demonstration purposes only.
