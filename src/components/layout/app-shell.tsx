@@ -57,7 +57,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               transition={{ type: "spring", stiffness: 380, damping: 36 }}
             >
               <div className="flex items-center justify-between h-14 px-4 border-b border-white/5">
-                <Logo href="/dashboard" inverted />
+                <Logo href="/" inverted />
                 <button
                   type="button"
                   onClick={() => setDrawerOpen(false)}

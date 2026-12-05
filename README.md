@@ -6,7 +6,8 @@ Frontend-only prototype of an AI-powered agricultural quality assessment and tra
 
 This repository contains a static, interactive product demonstration. All assessments, prices, analytics, and hardware connections are **simulated demo data**. There is no backend, database, live AI, payments, or device communication.
 
-**Live frontend demo:** [https://fosholnama.netlify.app](https://fosholnama.netlify.app)
+**Live frontend demo:** [https://fosholnama.netlify.app](https://fosholnama.netlify.app)  
+**Video walkthrough:** [https://www.youtube.com/watch?v=jOfJPBbJT0Y](https://www.youtube.com/watch?v=jOfJPBbJT0Y)
 
 ## Prototype scope
 

@@ -106,7 +106,7 @@ export function Sidebar() {
           sidebarCollapsed ? "justify-center" : "justify-between",
         )}
       >
-        <Logo href="/dashboard" compact={sidebarCollapsed} inverted />
+        <Logo href="/" compact={sidebarCollapsed} inverted />
         <button
           type="button"
           onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
